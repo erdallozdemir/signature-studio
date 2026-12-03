@@ -87,14 +87,27 @@ export async function upload(page: Page, role: "logo" | "photo", name: string, m
   await page.getByTestId(`${role}-file`).setInputFiles({ name, mimeType, buffer });
 }
 
-/** Reads text/html + text/plain from the real system clipboard (Chromium). */
+/**
+ * Reads text/html + text/plain from the real system clipboard (Chromium).
+ * The copy toast can appear before the asynchronous clipboard write lands
+ * (and an earlier toast may still be visible), so wait for the rich item.
+ */
 export async function readClipboard(page: Page) {
-  return page.evaluate(async () => {
-    const items = await navigator.clipboard.read();
-    const item = items[0]!;
-    const read = async (type: string) => (item.types.includes(type) ? (await item.getType(type)).text() : null);
-    return { types: [...item.types], html: await read("text/html"), text: await read("text/plain") };
-  });
+  const read = () =>
+    page.evaluate(async () => {
+      const items = await navigator.clipboard.read();
+      const item = items[0]!;
+      const get = async (type: string) => (item.types.includes(type) ? (await item.getType(type)).text() : null);
+      return { types: [...item.types], html: await get("text/html"), text: await get("text/plain") };
+    });
+  let clip: Awaited<ReturnType<typeof read>> | undefined;
+  await expect
+    .poll(async () => {
+      clip = await read().catch(() => undefined);
+      return clip?.html != null;
+    })
+    .toBe(true);
+  return clip!;
 }
 
 export async function readClipboardText(page: Page) {
