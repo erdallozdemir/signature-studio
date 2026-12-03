@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildIconCdnBase } from "@/config/icons";
+import { buildIconCdnBase, exportIconBaseUrl } from "@/config/icons";
 import { EMPTY_DETAILS, EMPTY_SOCIAL } from "@/lib/signature/defaults";
 import { GMAIL_SIGNATURE_LIMIT, generateSignature, gmailLimitStatus, wrapHtmlDocument } from "@/lib/signature/generate";
 import { css, el, text } from "@/lib/signature/html";
@@ -162,6 +162,10 @@ describe("social icons", () => {
     expect(html).toContain("GitHub");
     expect(html).not.toContain("LinkedIn");
     expect(html).not.toContain("WhatsApp");
+  });
+
+  it("the published icon host is jsDelivr pinned to a commit of this repository", () => {
+    expect(exportIconBaseUrl()).toMatch(/^https:\/\/cdn\.jsdelivr\.net\/gh\/erdallozdemir\/signature-studio@[0-9a-f]{40}\/public\/icons\/social$/);
   });
 
   it("CDN base requires an immutable 40-char commit SHA", () => {

@@ -43,6 +43,9 @@ export const SOCIAL: Record<string, { label: string; input: string; href: string
   website: { label: "Personal website", input: "ayseyilmaz.dev", href: "https://ayseyilmaz.dev/", name: "Website" },
 };
 
+/** Exported social icons: jsDelivr, this repository, pinned to a 40-character commit SHA. */
+export const ICON_CDN_PATTERN = String.raw`https://cdn\.jsdelivr\.net/gh/erdallozdemir/signature-studio@[0-9a-f]{40}/public/icons/social`;
+
 export const CONTACT_HREFS = ["tel:+902125550123", "tel:+905321234567", "mailto:ayse@example.com", "https://example.com/"];
 
 export const TEMPLATES = ["classic", "corporate", "minimal", "modern"] as const;

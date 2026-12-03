@@ -11,6 +11,7 @@ import {
   IMG_HOST,
   PERSON,
   SOCIAL,
+  ICON_CDN_PATTERN,
   TEMPLATES,
   chooseTemplate,
   exportAction,
@@ -60,9 +61,13 @@ test("A — professional signature: every field and link in all four templates (
       expectCleanExport(html);
       const links = hrefs(html);
       for (const href of [...CONTACT_HREFS, ...Object.values(SOCIAL).map((s) => s.href)]) expect(links, `${id} ${client} ${href}`).toContain(href);
-      // CDN not configured → social links are readable text, never icons.
-      for (const s of Object.values(SOCIAL)) expect(html).toContain(`>${s.name}</a>`);
-      expect(html).not.toContain("/icons/social/");
+      // Social icons come from jsDelivr, pinned to a commit SHA, with the platform name as alt text.
+      // Minimal is text-first by design and always uses text links.
+      for (const [key, s] of Object.entries(SOCIAL)) {
+        if (id === "minimal") expect(html).toContain(`>${s.name}</a>`);
+        else expect(html, `${id} ${client} ${key} icon`).toMatch(new RegExp(`<img src="${ICON_CDN_PATTERN}/${key}\\.png" width="\\d+" height="\\d+" alt="${s.name}"`));
+      }
+      expect(html).not.toContain('src="/icons/social/');
       for (const value of [PERSON.fullName, PERSON.company, PERSON.jobTitle, PERSON.department, PERSON.tagline]) expect(html).toContain(value);
       for (const value of [PERSON.fullName, PERSON.email, "https://github.com/ayseyilmaz"]) expect(clip.text).toContain(value);
       if (client === "Outlook") expect(html).toContain("mso-");

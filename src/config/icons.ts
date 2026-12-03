@@ -5,22 +5,18 @@
  * jsDelivr from this project's public GitHub repository, pinned to an
  * immutable commit SHA — never a branch or tag, which can change.
  *
- * Until the repository exists and the three values below are filled in,
- * `exportIconBaseUrl()` returns `null` and exported signatures render social
- * links as readable text links instead of icons. Nothing is guessed.
- *
- * Example once published:
- *   owner:  "your-github-user"
- *   repo:   "signature-studio"
- *   commit: "<40-character commit SHA that contains public/icons/social>"
+ * The commit below is the initial release, which contains public/icons/social.
+ * If any value is invalid, `exportIconBaseUrl()` returns `null` and exported
+ * signatures fall back to readable text links. To update the icons, commit the
+ * new PNGs first, then point `commit` at that SHA.
  *
  * Availability of a third-party CDN can never be guaranteed; see
  * docs/DEVELOPMENT.md → "Social icons".
  */
 export const ICON_CDN = {
-  owner: "",
-  repo: "",
-  commit: "",
+  owner: "erdallozdemir",
+  repo: "signature-studio",
+  commit: "d457e4b37738dbfdad1752893dfdd4d3d3a066ca",
 } as const;
 
 /** Icons in the in-app preview are served from this app (public/icons/social). */

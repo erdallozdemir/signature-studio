@@ -31,7 +31,8 @@ browser. No account, no backend, no tracking, no watermark.
 - Your details never leave your browser; the app has no server-side code.
 - Saving a draft is off by default. When enabled, it uses this browser's
   `localStorage`, and uploaded images are never stored.
-- A hosted image URL you enter is fetched from that host. Mail providers
+- A hosted image URL you enter is fetched from that host. Exported social
+  icons are loaded from jsDelivr by your recipients' mail apps. Mail providers
   handle signatures under their own policies.
 
 ## Email client compatibility
