@@ -151,6 +151,15 @@ The app is a static export, so any static host works. `vercel.json` sets the
 build command (`npm run build`), the output directory (`out`), clean URLs and
 the security headers.
 
+Production: <https://signature-studio-iota.vercel.app>, deployed with the
+Vercel CLI on the Hobby plan.
+
+`framework` is set to `null` ("Other") on purpose. With the Next.js preset,
+Vercel's Next.js adapter collects the build output before
+`scripts/csp-postbuild.mjs` runs, so the deployed HTML would lack the
+hash-based CSP. With "Other", the post-processed `out/` folder is served
+as-is.
+
 The canonical, `og:url`, `og:image` and `twitter:image` tags need an
 absolute address. On Vercel, the production domain
 (`VERCEL_PROJECT_PRODUCTION_URL`) is used automatically. Elsewhere, set
