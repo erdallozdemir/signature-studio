@@ -5,6 +5,7 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import { findMetadata } from "../src/lib/image/validate";
+import { readClipboard } from "./audit/helpers";
 import { fillBasics, inspectImage, jpegWithExif, openApp, openTab, pngWithText, preview, SECRET_MARKER, webp } from "./utils";
 
 test.use({ permissions: ["clipboard-read", "clipboard-write"] });
@@ -164,10 +165,7 @@ test.describe("exporting with local images", () => {
     await dialog.getByText("Export without local images").click();
     await dialog.getByTestId("local-continue").click();
     await expect(page.getByTestId("toast")).toContainText("Formatted signature copied");
-    const html = await page.evaluate(async () => {
-      const items = await navigator.clipboard.read();
-      return (await items[0]!.getType("text/html")).text();
-    });
+    const html = (await readClipboard(page)).html!;
     expect(html).toContain("Ayşe Yılmaz");
     expect(html).not.toContain("blob:");
     expect(html).not.toContain("<img");
@@ -184,10 +182,7 @@ test.describe("exporting with local images", () => {
     await input.fill("https://images.example.com/photo.png");
     await dialog.getByTestId("local-continue").click();
     await expect(dialog).toBeHidden();
-    const html = await page.evaluate(async () => {
-      const items = await navigator.clipboard.read();
-      return (await items[0]!.getType("text/html")).text();
-    });
+    const html = (await readClipboard(page)).html!;
     expect(html).toContain('src="https://images.example.com/photo.png"');
     expect(html).not.toContain("blob:");
   });
