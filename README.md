@@ -62,7 +62,7 @@ Lucide icons · Vitest · Playwright
 
 ## Getting started
 
-Requires Node.js 20.9 or later.
+Requires Node.js 22.22.2+, 24.15+ (recommended) or 26+, and npm.
 
 ```bash
 npm ci

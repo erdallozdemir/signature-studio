@@ -2,7 +2,8 @@
 
 ## Setup
 
-Requirements: Node.js 20.9+ (developed on Node 24) and npm.
+Requirements: Node.js 22.22.2+, 24.15+ or 26+ (developed and tested in CI on Node 24) and npm.
+These ranges come from the test tooling (Vitest, jsdom, axe-core); see `engines` in `package.json`.
 
 ```bash
 npm ci
