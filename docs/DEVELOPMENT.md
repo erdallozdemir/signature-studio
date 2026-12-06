@@ -20,6 +20,7 @@ npm run dev                                       # http://localhost:3000
 | `npm test` | Vitest unit tests |
 | `npm run test:e2e` | Playwright against the production build (run `npm run build` first) |
 | `npm run check` | All of the above in order |
+| `node scripts/verify-csp.mjs` | After a build: fails unless every exported page has a meta CSP whose `script-src` hashes cover all of its inline scripts |
 | `npm run icons` | Regenerates `public/icons/social/*.png` and `public/favicon.png` |
 | `npm run fonts` | Copies the self-hosted fonts and their licenses into `public/fonts/` |
 | `npm run screenshots` | Captures `docs/screenshots/` and `public/og-image.png` from a running `npm run start` (built-in fictional sample data) |
@@ -77,6 +78,7 @@ Design principles:
   cannot know Next.js's inline script hashes in advance; the build therefore
   adds a second CSP as a `<meta>` tag with `script-src 'self' 'sha256-…'`.
   Browsers enforce both policies, so only hashed inline scripts run.
+  `scripts/verify-csp.mjs` checks this on every page of the build (also in CI).
 - No `eval`: Zod runs in `jitless` mode (`src/lib/zod.ts`).
 - URLs: only `http(s)` for links (credentials, IP hosts, odd ports, control
   characters rejected), only absolute `https` for images, `mailto:` and
@@ -123,6 +125,12 @@ REAL_NETWORK=1 npx playwright test e2e/audit/real-network.spec.ts --project=chro
 
 Automated accessibility scans find only part of real issues; a screen-reader
 pass has not been done.
+
+**Continuous integration** — `.github/workflows/ci.yml` runs on every push to
+`main` and every pull request (Ubuntu, Node 24, read-only token, actions pinned
+to commit SHAs): `npm ci`, ESLint, TypeScript, Vitest, production build,
+`scripts/verify-csp.mjs`, then the full Playwright suite (Chromium, Firefox,
+WebKit, including axe). The HTML report is uploaded when a step fails.
 
 ## Social icons
 

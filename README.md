@@ -1,5 +1,7 @@
 # Signature Studio
 
+[![CI](https://github.com/erdallozdemir/signature-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/erdallozdemir/signature-studio/actions/workflows/ci.yml)
+
 A free, open-source email signature generator that runs entirely in your
 browser. No account, no backend, no tracking, no watermark.
 
