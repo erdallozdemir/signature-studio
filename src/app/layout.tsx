@@ -1,24 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { siteUrl } from "@/config/site";
 import { en } from "@/i18n/en";
 import "./globals.css";
-
-/**
- * Absolute site URL for social-preview images. There is no public address yet,
- * so nothing is hard-coded: set NEXT_PUBLIC_SITE_URL, or let Vercel provide
- * VERCEL_PROJECT_PRODUCTION_URL at build time. Without either, the og:image
- * and twitter:image tags are simply left out.
- */
-function siteUrl(): URL | undefined {
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  const raw = process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "");
-  try {
-    const url = new URL(raw);
-    return url.protocol === "https:" ? url : undefined;
-  } catch {
-    return undefined;
-  }
-}
 
 const base = siteUrl();
 const socialImage = { url: "/og-image.png", width: 1200, height: 630, alt: "Signature Studio — email signature editor with live preview" };

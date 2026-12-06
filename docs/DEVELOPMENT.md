@@ -89,13 +89,13 @@ Design principles:
 
 ## Tests
 
-**Unit (Vitest, `tests/unit/`)** — 212 tests: escaping and URL rules, phone
+**Unit (Vitest, `tests/unit/`)** — 222 tests: escaping and URL rules, phone
 normalization, social URL resolution, every template with empty/full/hostile
 input against an email-safety checker (allowed tags, no event handlers, no
 `class`, safe schemes, image dimensions and `alt`, no flex/grid/positioning),
 plain text output, Gmail limit, settings import/export, image validation and
-metadata detection with byte-level fixtures, crop math, i18n key parity and
-storage.
+metadata detection with byte-level fixtures, crop math, i18n key parity,
+storage, and the site URL used by metadata, `robots.txt` and `sitemap.xml`.
 
 **End-to-end (Playwright, `e2e/`)** against the production build served with
 the real headers:
@@ -166,7 +166,9 @@ absolute address. On Vercel, the production domain
 (`VERCEL_PROJECT_PRODUCTION_URL`) is used automatically. Elsewhere, set
 `NEXT_PUBLIC_SITE_URL=https://your-domain` at build time. Without either,
 those tags are left out; the title, description and other Open Graph tags are
-always present.
+always present. The same URL feeds `robots.txt` (its `Sitemap:` line) and
+`sitemap.xml` (`src/app/robots.ts`, `src/app/sitemap.ts`); without it, robots
+allows everything and the sitemap is empty.
 
 ## Email client compatibility
 
