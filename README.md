@@ -2,10 +2,10 @@
 
 [![CI](https://github.com/erdallozdemir/signature-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/erdallozdemir/signature-studio/actions/workflows/ci.yml)
 
+**[Live Demo](https://signature-studio-iota.vercel.app/)**
+
 A free, open-source email signature generator that runs entirely in your
 browser. No account, no backend, no tracking, no watermark.
-
-**Live demo:** <https://signature-studio-iota.vercel.app>
 
 ![Signature Studio in the light theme](docs/screenshots/desktop-light.png)
 
